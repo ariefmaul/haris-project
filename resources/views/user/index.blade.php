@@ -66,7 +66,8 @@
                                         Edit
                                     </button>
 
-                                    <form action="{{ route('admin.users.destroy', $u->id_user) }}" method="POST" style="display:inline">
+                                    <form action="{{ route('admin.users.destroy', $u->id_user) }}" method="POST"
+                                        style="display:inline">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="btn btn-danger btn-sm"
                                             onclick="return confirm('Yakin?')">Hapus</button>
