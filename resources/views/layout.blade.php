@@ -122,7 +122,6 @@
                 <a href="/admin/laporan" class="{{ request()->is('admin/laporan*') ? 'active' : '' }}">Laporan</a>
                 <a href="/admin/pembelian"
                     class="{{ request()->is('admin/pembelian*') ? 'active' : '' }}">Pembelian</a>
-                <a href="/cashier" class="{{ request()->is('cashier*') ? 'active' : '' }}">Kasir</a>
                 <a href="/cashier/rekap" class="{{ request()->is('cashier/rekap') ? 'active' : '' }}">Rekap
                     Penjualan</a>
             @elseif (session('role') === 'kasir')

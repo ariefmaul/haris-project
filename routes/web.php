@@ -29,75 +29,74 @@ Route::post('/logout', [AuthController::class, 'logout']);
 // ======================
 Route::middleware('CheckSession')->group(function () {
 
-    // =====================================================
-    // SUPERADMIN (GLOBAL)
-    // =====================================================
-    Route::get('/dashboard', [DashboardController::class, 'index']);
-
+    // --- DASHBOARD & GLOBAL (Bisa diakses Superadmin & Admin) ---
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
-
-    Route::get('/produk', [ProdukController::class, 'index']);
-    Route::post('/produk/store', [ProdukController::class, 'store']);
-    Route::put('/produk/update/{id}', [ProdukController::class, 'update']); // 🔥 Ubah ke PUT agar konsisten
-    Route::delete('/produk/delete/{id}', [ProdukController::class, 'destroy']);
-
-    Route::resource('users', UserController::class);
-
-    Route::get('/sekolah', [SekolahController::class, 'index']);
-    Route::post('/sekolah/store', [SekolahController::class, 'store']);
-
+    Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
     Route::get('/barang/{id}', [DashboardController::class, 'barangBySekolah']);
+    
+    // SOLUSI SIDEBAR SUPERADMIN: Tambahkan rute supplier global jika sidebar tidak pakai prefix /admin
+    Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
 
-    Route::get('/cashier', [CashierController::class, 'index'])->name('cashier.index');
-    Route::post('/cashier/checkout', [CashierController::class, 'checkout'])->name('cashier.checkout');
-    Route::get('/cashier/invoice/{id}', [CashierController::class, 'invoice'])->name('cashier.invoice');
-    Route::get('/cashier/rekap', [CashierController::class, 'rekap'])->name('cashier.rekap');
-    Route::get('/cashier/download-laporan', [CashierController::class, 'downloadLaporan'])->name('cashier.download-laporan');
+    // --- SEKOLAH (SUPERADMIN ONLY) ---
+    Route::get('/sekolah', [SekolahController::class, 'index'])->name('sekolah.index');
+    Route::post('/sekolah/store', [SekolahController::class, 'store'])->name('sekolah.store');
+    Route::put('/sekolah/update/{id}', [SekolahController::class, 'update'])->name('sekolah.update');
+    Route::delete('/sekolah/delete/{id}', [SekolahController::class, 'destroy'])->name('sekolah.destroy');
+
+    // --- CASHIER ---
+    Route::prefix('cashier')->group(function () {
+        Route::get('/', [CashierController::class, 'index'])->name('cashier.index');
+        Route::post('/checkout', [CashierController::class, 'checkout'])->name('cashier.checkout');
+        Route::get('/invoice/{id}', [CashierController::class, 'invoice'])->name('cashier.invoice');
+        Route::get('/rekap', [CashierController::class, 'rekap'])->name('cashier.rekap');
+        Route::get('/download-laporan', [CashierController::class, 'downloadLaporan'])->name('cashier.download-laporan');
+    });
 
     // =====================================================
     // ADMIN SEKOLAH (PREFIX /admin)
     // =====================================================
     Route::prefix('admin')->group(function () {
 
-        Route::get('/dashboard', [DashboardController::class, 'adminDashboard']);
+        Route::get('/dashboard', [DashboardController::class, 'adminDashboard'])->name('admin.dashboard');
 
-        // PRODUK
+        // PRODUK ADMIN
         Route::get('/produk', [ProdukController::class, 'index'])->name('admin.produk.index');
-        Route::post('/produk/store', [ProdukController::class, 'store']);
+        Route::post('/produk/store', [ProdukController::class, 'store'])->name('admin.produk.store');
         Route::put('/produk/update/{id}', [ProdukController::class, 'update'])->name('admin.produk.update');
-        Route::delete('/produk/delete/{id}', [ProdukController::class, 'destroy']);
+        Route::delete('/produk/delete/{id}', [ProdukController::class, 'destroy'])->name('admin.produk.destroy');
 
-        // KATEGORI
+        // KATEGORI ADMIN
         Route::get('/kategori', [KategoriController::class, 'adminIndex'])->name('admin.kategori.index');
-        Route::post('/kategori', [KategoriController::class, 'store'])->name('admin.kategori.store');
-        Route::put('/kategori/update/{id}', [KategoriController::class, 'update'])->name('admin.kategori.update'); // 🔥 TAMBAHKAN INI
-        Route::delete('/kategori/{id}', [KategoriController::class, 'destroy'])->name('admin.kategori.destroy');
+        Route::post('/kategori/store', [KategoriController::class, 'store'])->name('admin.kategori.store');
+        Route::put('/kategori/update/{id}', [KategoriController::class, 'update'])->name('admin.kategori.update');
+        Route::delete('/kategori/delete/{id}', [KategoriController::class, 'destroy'])->name('admin.kategori.destroy');
 
-        // USERS
+        // USERS ADMIN
         Route::get('/users', [UserController::class, 'index'])->name('admin.users.index');
-        Route::get('/users/create', [UserController::class, 'create'])->name('admin.users.create');
-        Route::post('/users', [UserController::class, 'store'])->name('admin.users.store');
-        Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('admin.users.edit');
-        Route::put('/users/{id}', [UserController::class, 'update'])->name('admin.users.update');
-        Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('admin.users.destroy');
+        Route::post('/users/store', [UserController::class, 'store'])->name('admin.users.store');
+        Route::put('/users/update/{id}', [UserController::class, 'update'])->name('admin.users.update');
+        Route::delete('/users/delete/{id}', [UserController::class, 'destroy'])->name('admin.users.destroy');
 
-        // Di dalam Route::prefix('admin')->group(function () { ... })
+// Bagian Supplier di dalam Route::prefix('admin')
+Route::get('/supplier', [SupplierController::class, 'index'])->name('admin.supplier.index');
+Route::post('/supplier/store', [SupplierController::class, 'store'])->name('admin.supplier.store');
+Route::put('/supplier/update/{id}', [SupplierController::class, 'update'])->name('admin.supplier.update');
 
-        Route::get('/supplier', [SupplierController::class, 'index'])->name('admin.supplier.index');
-        Route::post('/supplier', [SupplierController::class, 'store'])->name('admin.supplier.store');
-        Route::put('/supplier/update/{id}', [SupplierController::class, 'update'])->name('admin.supplier.update');
-        Route::delete('/supplier/{id}', [SupplierController::class, 'destroy'])->name('admin.supplier.destroy');
-        // PELANGGAN
-        Route::get('/pelanggan', [PelangganController::class, 'index']);
-        Route::post('/pelanggan', [PelangganController::class, 'store'])->name('pelanggan.store');
+// SESUAIKAN INI: pakai /destroy/ agar sama dengan link di browser kamu
+Route::delete('/supplier/destroy/{id}', [SupplierController::class, 'destroy'])->name('admin.supplier.destroy');
+
+        // PELANGGAN ADMIN
+        Route::get('/pelanggan', [PelangganController::class, 'index'])->name('admin.pelanggan.index');
+        Route::post('/pelanggan/store', [PelangganController::class, 'store'])->name('pelanggan.store');
         Route::put('/pelanggan/update/{id}', [PelangganController::class, 'update'])->name('pelanggan.update');
-        Route::delete('/pelanggan/{id}', [PelangganController::class, 'destroy'])->name('pelanggan.destroy');
+        Route::delete('/pelanggan/delete/{id}', [PelangganController::class, 'destroy'])->name('pelanggan.destroy');
 
         // LAPORAN & PEMBELIAN
         Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
         Route::get('/laporan/filter', [LaporanController::class, 'filter'])->name('laporan.filter');
         Route::get('/pembelian', [PembelianController::class, 'index'])->name('pembelian.index');
-        Route::post('/pembelian', [PembelianController::class, 'store'])->name('pembelian.store');
+        Route::post('/pembelian/store', [PembelianController::class, 'store'])->name('pembelian.store');
     });
 
 });

@@ -24,7 +24,7 @@
             </select>
         </div>
         <div class="col-md-3">
-            <button type="submit" class="btn btn-success w-100">+ Tambah</button>
+            <button type="submit" class="btn btn-success w-100 ">+ Tambah</button>
         </div>
     </form>
 

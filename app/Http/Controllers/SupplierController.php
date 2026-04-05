@@ -72,10 +72,11 @@ class SupplierController extends Controller
         return redirect()->back()->with('success', 'Supplier berhasil diupdate');
     }
 
-    public function destroy($id)
-    {
-        DB::table('suppliers')->where('id', $id)->delete();
+public function destroy($id)
+{
+    // Hapus data dari tabel suppliers berdasarkan id
+    DB::table('suppliers')->where('id', $id)->delete();
 
-        return redirect()->back()->with('success', 'Supplier berhasil dihapus');
-    }
+    return redirect()->back()->with('success', 'Supplier berhasil dihapus');
 }
+} // Kurung kurawal penutup kelas sekarang berada di posisi yang benar

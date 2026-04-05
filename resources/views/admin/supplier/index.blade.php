@@ -38,13 +38,13 @@
                 <td>{{ $s->no_hp ?? '-' }}</td>
                 <td>
                     @if(session('role') == 'admin')
-                        <form action="{{ route('admin.supplier.destroy', $s->id) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn btn-danger btn-sm w-100" onclick="return confirm('Yakin hapus supplier?')">
-                                Hapus
-                            </button>
-                        </form>
+<form action="{{ route('admin.supplier.destroy', $s->id) }}" method="POST">
+    @csrf
+    @method('DELETE') {{-- INI WAJIB ADA --}}
+    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Yakin hapus?')">
+        Hapus
+    </button>
+</form>
                     @else
                         <span class="text-muted">-</span>
                     @endif

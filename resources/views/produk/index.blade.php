@@ -64,14 +64,7 @@
                     </td>
 
                     <td>
-                        <form action="/produk/delete/{{ $item->id }}" method="POST" class="d-inline">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn btn-sm btn-danger"
-                                onclick="return confirm('Yakin hapus barang ini?')">
-                                Hapus
-                            </button>
-                        </form>
+                       <span class="text-muted small">Read Only</span>
                     </td>
                 </tr>
             @empty

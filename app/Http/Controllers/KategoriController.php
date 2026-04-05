@@ -41,13 +41,18 @@ public function adminStore(Request $request)
     return back()->with('success', 'Kategori berhasil ditambahkan');
 }
 
-public function adminDestroy($id)
+public function destroy($id) // <--- Nama baru (sesuai permintaan Error)
 {
-    Kategori::where('id', $id)
-        ->where('id_sekolah', session('id_sekolah'))
-        ->delete();
+    try {
+        Kategori::where('id', $id)
+            ->where('id_sekolah', session('id_sekolah'))
+            ->delete();
 
-    return back()->with('success','Kategori berhasil dihapus');
+        return back()->with('success', 'Kategori berhasil dihapus');
+    } catch (\Illuminate\Database\QueryException $e) {
+        // Menangani error jika kategori masih dipakai oleh produk (Foreign Key Error)
+        return back()->with('error', 'Gagal hapus! Kategori ini masih digunakan oleh data produk.');
+    }
 }
 public function store(Request $request)
 {
