@@ -7,17 +7,29 @@ use Illuminate\Support\Facades\DB;
 
 class SupplierController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
-        $isAdmin = $user->id_role == 2;
-        $id_sekolah = $isAdmin ? $user->id_sekolah : null;
+        $isSuperadmin = $user->id_role == 1;
+        $selectedSchool = $request->query('school');
 
-        $supplier = DB::table('suppliers')
-            ->when($isAdmin, fn ($query) => $query->where('id_sekolah', $id_sekolah))
-            ->get();
+        $supplierQuery = DB::table('suppliers')
+            ->leftJoin('tb_sekolah', 'suppliers.id_sekolah', '=', 'tb_sekolah.id_sekolah')
+            ->select('suppliers.*', 'tb_sekolah.nama_sekolah as sekolah_nama');
 
-        return view('supplier.index', compact('supplier'));
+        if ($isSuperadmin) {
+            if ($selectedSchool) {
+                $supplierQuery->where('suppliers.id_sekolah', $selectedSchool);
+            }
+            $schools = DB::table('tb_sekolah')->get();
+        } else {
+            $supplierQuery->where('suppliers.id_sekolah', $user->id_sekolah);
+            $schools = collect();
+        }
+
+        $supplier = $supplierQuery->get();
+
+        return view('supplier.index', compact('supplier', 'schools', 'selectedSchool'));
     }
 
     public function store(Request $request)
