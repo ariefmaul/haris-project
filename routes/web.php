@@ -34,7 +34,7 @@ Route::middleware('CheckSession')->group(function () {
     Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
     Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
     Route::get('/barang/{id}', [DashboardController::class, 'barangBySekolah']);
-    
+
     // SOLUSI SIDEBAR SUPERADMIN: Tambahkan rute supplier global jika sidebar tidak pakai prefix /admin
     Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
 
@@ -78,13 +78,13 @@ Route::middleware('CheckSession')->group(function () {
         Route::put('/users/update/{id}', [UserController::class, 'update'])->name('admin.users.update');
         Route::delete('/users/delete/{id}', [UserController::class, 'destroy'])->name('admin.users.destroy');
 
-// Bagian Supplier di dalam Route::prefix('admin')
-Route::get('/supplier', [SupplierController::class, 'index'])->name('admin.supplier.index');
-Route::post('/supplier/store', [SupplierController::class, 'store'])->name('admin.supplier.store');
-Route::put('/supplier/update/{id}', [SupplierController::class, 'update'])->name('admin.supplier.update');
+        // Bagian Supplier di dalam Route::prefix('admin')
+        Route::get('/supplier', [SupplierController::class, 'index'])->name('admin.supplier.index');
+        Route::post('/supplier/store', [SupplierController::class, 'store'])->name('admin.supplier.store');
+        Route::put('/supplier/update/{id}', [SupplierController::class, 'update'])->name('admin.supplier.update');
 
-// SESUAIKAN INI: pakai /destroy/ agar sama dengan link di browser kamu
-Route::delete('/supplier/destroy/{id}', [SupplierController::class, 'destroy'])->name('admin.supplier.destroy');
+        // SESUAIKAN INI: pakai /destroy/ agar sama dengan link di browser kamu
+        Route::delete('/supplier/destroy/{id}', [SupplierController::class, 'destroy'])->name('admin.supplier.destroy');
 
         // PELANGGAN ADMIN
         Route::get('/pelanggan', [PelangganController::class, 'index'])->name('admin.pelanggan.index');
@@ -97,6 +97,12 @@ Route::delete('/supplier/destroy/{id}', [SupplierController::class, 'destroy'])-
         Route::get('/laporan/filter', [LaporanController::class, 'filter'])->name('laporan.filter');
         Route::get('/pembelian', [PembelianController::class, 'index'])->name('pembelian.index');
         Route::post('/pembelian/store', [PembelianController::class, 'store'])->name('pembelian.store');
+
     });
+
+    Route::get('/users', [UserController::class, 'index'])->name('admin.users.index');
+    Route::post('/users/store', [UserController::class, 'store'])->name('admin.users.store');
+    Route::put('/users/update/{id}', [UserController::class, 'update'])->name('admin.users.update');
+    Route::delete('/users/delete/{id}', [UserController::class, 'destroy'])->name('admin.users.destroy');
 
 });
