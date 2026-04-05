@@ -41,7 +41,6 @@ Route::middleware('CheckSession')->group(function () {
     Route::put('/produk/update/{id}', [ProdukController::class, 'update']); // 🔥 Ubah ke PUT agar konsisten
     Route::delete('/produk/delete/{id}', [ProdukController::class, 'destroy']);
 
-    Route::resource('supplier', SupplierController::class);
     Route::resource('users', UserController::class);
 
     Route::get('/sekolah', [SekolahController::class, 'index']);
@@ -86,6 +85,7 @@ Route::middleware('CheckSession')->group(function () {
 
         Route::get('/supplier', [SupplierController::class, 'index'])->name('admin.supplier.index');
         Route::post('/supplier', [SupplierController::class, 'store'])->name('admin.supplier.store');
+        Route::put('/supplier/update/{id}', [SupplierController::class, 'update'])->name('admin.supplier.update');
         Route::delete('/supplier/{id}', [SupplierController::class, 'destroy'])->name('admin.supplier.destroy');
         // PELANGGAN
         Route::get('/pelanggan', [PelangganController::class, 'index']);
